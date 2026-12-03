@@ -476,6 +476,30 @@ body{background:var(--paper)}
   }
 }
 </style>
+<style id="hero-portrait-dimensional-shadow">
+/* Non-destructive, silhouette-following lighting on the clean transparent portrait.
+   Violet-toned layers keep the hair edge natural and avoid a dark hard outline. */
+.editorial-hero .hero-portrait.hero-cutout img{
+  filter:
+    drop-shadow(7px 11px 13px rgba(13,11,44,.28))
+    drop-shadow(16px 22px 36px rgba(77,65,182,.28)) !important;
+  -webkit-filter:
+    drop-shadow(7px 11px 13px rgba(13,11,44,.28))
+    drop-shadow(16px 22px 36px rgba(77,65,182,.28)) !important;
+  box-shadow:none!important;
+}
+.editorial-hero .hero-portrait.hero-cutout .portrait-halo{
+  background:radial-gradient(ellipse 48% 55% at 55% 47%,rgba(119,102,255,.32),rgba(87,74,207,.17) 52%,transparent 84%)!important;
+  filter:blur(22px)!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  .editorial-hero .hero-portrait.hero-cutout img{
+    filter:drop-shadow(5px 7px 10px rgba(13,11,44,.22)) drop-shadow(10px 14px 25px rgba(77,65,182,.20))!important;
+    -webkit-filter:drop-shadow(5px 7px 10px rgba(13,11,44,.22)) drop-shadow(10px 14px 25px rgba(77,65,182,.20))!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
