@@ -500,6 +500,49 @@ body{background:var(--paper)}
   }
 }
 </style>
+<style id="editorial-hero-light-contrast">
+/* Accessible light-theme palette; dark-mode editorial colors stay intact. */
+:root:not([data-theme="dark"]) .editorial-hero .hero-overline{
+  color:#263047;
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-topline{
+  color:#3a4560;
+}
+:root:not([data-theme="dark"]) .editorial-hero .role-slash{
+  color:#137c59;
+}
+:root:not([data-theme="dark"]) .editorial-hero h1{
+  color:#141b30;
+}
+:root:not([data-theme="dark"]) .editorial-hero h1>span{
+  color:#5140b8;
+  background:linear-gradient(105deg,#44339f 0%,#5842c2 60%,#6239ac 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-description{
+  color:#354057;
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-secondary-link{
+  color:#222d49;
+  text-decoration-color:#5740b5;
+  text-decoration-thickness:2px;
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-secondary-link:hover,
+:root:not([data-theme="dark"]) .editorial-hero .hero-secondary-link:focus-visible{
+  color:#4a2b9f;
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-primary-link{
+  background:linear-gradient(110deg,#48dc92,#8df663);
+  color:#0a241c;
+  box-shadow:0 8px 20px rgba(25,117,79,.16);
+}
+:root:not([data-theme="dark"]) .editorial-hero .hero-primary-link:hover{
+  background:#35d78a;
+  color:#0a241c;
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
