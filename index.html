@@ -304,6 +304,79 @@ body{background:var(--paper)}
   background: radial-gradient(circle at 50% 45%,rgba(116,100,250,.30),rgba(76,74,210,.09) 60%,transparent 78%);
 }
 </style>
+<style id="hero-metrics-full-bleed-v2">
+/* Edge-to-edge metrics panel, centred at all breakpoints. */
+.editorial-hero .hero-proof{
+  width:calc(100% + var(--editorial-gutter) + var(--editorial-gutter));
+  max-width:none;
+  margin-left:calc(-1 * var(--editorial-gutter));
+  margin-right:calc(-1 * var(--editorial-gutter));
+  padding:28px clamp(16px,3.5vw,72px);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  justify-items:stretch;
+  gap:0;
+  box-sizing:border-box;
+  text-align:center;
+  border-top:1px solid rgba(211,213,246,.23);
+  border-bottom:1px solid rgba(211,213,246,.23);
+  background:linear-gradient(90deg,rgba(12,14,33,.83),rgba(20,20,50,.84),rgba(12,14,33,.83));
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.editorial-hero .hero-proof>div,
+.editorial-hero .hero-proof>div:first-child{
+  padding:0 12px;
+  min-width:0;
+  border:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+.editorial-hero .hero-proof>div+div{border-left:1px solid rgba(211,213,246,.22)}
+.editorial-hero .hero-proof strong{display:block;text-align:center}
+.editorial-hero .hero-proof span{display:block;text-align:center;line-height:1.55}
+.editorial-hero .hero-proof>p{
+  grid-column:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 12px;
+  margin:0;
+  min-width:0;
+  min-height:60px;
+  border-top:0;
+  border-left:1px solid rgba(211,213,246,.22);
+  line-height:1.6;
+}
+@media(max-width:760px){
+  .editorial-hero .hero-proof{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+    padding:22px clamp(12px,3vw,24px);
+  }
+  .editorial-hero .hero-proof>div,
+  .editorial-hero .hero-proof>div:first-child{padding:0 4px;gap:5px}
+  .editorial-hero .hero-proof>p{
+    grid-column:1 / -1;
+    width:100%;
+    margin:17px 0 0;
+    min-height:0;
+    padding:16px 8px 0;
+    border-left:0;
+    border-top:1px solid rgba(211,213,246,.22);
+  }
+}
+@media(max-width:380px){
+  .editorial-hero .hero-proof{padding-left:8px;padding-right:8px}
+  .editorial-hero .hero-proof span{font-size:8px;letter-spacing:0}
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
