@@ -402,6 +402,80 @@ body{background:var(--paper)}
 }
 @media(max-width:760px){.nav nav{gap:20px}}
 </style>
+<style id="hero-shirt-caption-legibility-fix">
+/* Keep the portrait captions on the shirt, above the statistics band. */
+.editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  right:auto;
+  top:auto;
+  bottom:clamp(130px,13vw,184px);
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:min(86%,570px);
+  max-width:570px;
+  margin:0;
+  padding:12px 16px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,rgba(7,9,23,.32),rgba(7,9,23,.19),rgba(7,9,23,.32));
+  color:#fff;
+  font-size:clamp(9px,.83vw,12px);
+  font-weight:750;
+  letter-spacing:.03em;
+  line-height:1.4;
+  text-align:center;
+  text-shadow:0 2px 5px rgba(0,0,0,.94),0 0 16px rgba(0,0,0,.68);
+  pointer-events:none;
+}
+.editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption span{
+  position:relative;
+  display:block;
+  min-width:0;
+}
+.editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption span:last-child{
+  white-space:nowrap;
+}
+@media(max-width:1120px){
+  .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{
+    width:91%;
+    bottom:clamp(120px,12vw,156px);
+    padding:10px 12px;
+    gap:10px;
+    font-size:10px;
+  }
+}
+@media(max-width:760px){
+  .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{
+    left:50%;
+    right:auto;
+    bottom:clamp(103px,22vw,142px);
+    width:min(89%,480px);
+    max-width:480px;
+    transform:translateX(-50%);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:10px 12px;
+    font-size:clamp(9px,2.3vw,11px);
+    line-height:1.3;
+    letter-spacing:.015em;
+  }
+}
+@media(max-width:400px){
+  .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{
+    bottom:clamp(98px,23vw,117px);
+    width:91%;
+    font-size:9px;
+  }
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
