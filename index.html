@@ -278,6 +278,18 @@ body{background:var(--paper)}
  .editorial-hero h1{font-size:clamp(48px,12vw,60px)}
 }
 @media(prefers-reduced-motion:reduce){.editorial-hero .hero-portrait.hero-cutout img{animation:none!important}}
+
+/* 2026 editorial hero refinements: clean portrait, full-width metric band and shirt-caption */
+.editorial-hero{--editorial-gutter:clamp(20px,4vw,90px);padding-left:var(--editorial-gutter);padding-right:var(--editorial-gutter);overflow:visible}
+.editorial-hero .hero-statement{min-width:0;width:100%;overflow:visible}
+.editorial-hero .hero-portrait.hero-cutout{right:0;width:min(51vw,760px);box-shadow:none!important}
+.editorial-hero .hero-portrait.hero-cutout img{filter:none!important;box-shadow:none!important}
+.editorial-hero .hero-proof{margin-left:calc(-1 * var(--editorial-gutter));margin-right:calc(-1 * var(--editorial-gutter));padding-left:var(--editorial-gutter);padding-right:var(--editorial-gutter);box-sizing:border-box;width:auto}
+.editorial-hero .portrait-shirt-caption{position:absolute;z-index:4;left:19%;right:0;bottom:clamp(100px,11vw,155px);display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:640px;padding:12px 18px;font-size:clamp(9px,.8vw,11px);font-weight:750;line-height:1.35;letter-spacing:.055em;white-space:nowrap;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.75);pointer-events:none}
+.editorial-hero .portrait-shirt-caption span{position:relative;z-index:1}
+@media(max-width:1120px){.editorial-hero .hero-portrait.hero-cutout{width:54%;right:0}.editorial-hero .portrait-shirt-caption{left:13%;right:0;bottom:115px;font-size:9px}}
+@media(max-width:760px){.editorial-hero{--editorial-gutter:clamp(18px,4vw,40px)}.editorial-hero .hero-portrait.hero-cutout{position:relative;right:auto;width:min(100%,600px)}.editorial-hero .portrait-shirt-caption{left:9%;right:1%;bottom:88px;max-width:none;padding:9px 6px;font-size:clamp(7px,1.8vw,10px);letter-spacing:0;gap:7px}.editorial-hero .hero-proof{margin-left:calc(-1 * var(--editorial-gutter));margin-right:calc(-1 * var(--editorial-gutter));padding-left:var(--editorial-gutter);padding-right:var(--editorial-gutter)}}
+@media(max-width:400px){.editorial-hero .portrait-shirt-caption{font-size:7px;bottom:82px}}
 </style>
 </head>
 <body>
@@ -287,7 +299,7 @@ body{background:var(--paper)}
 <header class="nav"><a class="wordmark" href="#" aria-label="Nandagopal home">nandagopal<span>✳</span></a><nav aria-label="Main navigation"><a href="#work">Work <span>14</span></a><a href="#about">About</a></nav><div class="nav-actions"><button type="button" id="theme-toggle" class="appearance-button" aria-label="Dark mode" aria-pressed="false"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 13.2A8.8 8.8 0 0 1 10.8 3.2 8.8 8.8 0 1 0 20.8 13.2Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span id="theme-label">Dark mode</span></button><a class="nav-end" href="#contact">Let’s talk <span>↗</span></a></div></header>
 <main id="main">
 <section class="hero hero-reimagined editorial-hero" aria-labelledby="hero-title">
-  <div class="eyebrow hero-topline"><span>NANDAGOPAL C S / SENIOR VISUAL DESIGNER &amp; CREATIVE LEAD</span><span>KOCHI · INDIA</span></div>
+  <div class="eyebrow hero-topline"><span>NANDAGOPAL C S / SENIOR VISUAL DESIGNER &amp; CREATIVE LEAD</span><span>KOCHI · BANGALORE · INDIA</span></div>
   <div class="hero-statement">
     <div class="hero-writing">
       <p class="hero-overline"><span class="availability-dot" aria-hidden="true"></span> CREATIVE LEAD <span class="role-slash">/</span> ART DIRECTION <span class="role-slash">/</span> VISUAL DESIGN</p>
@@ -297,7 +309,8 @@ body{background:var(--paper)}
     </div>
     <figure class="hero-art hero-portrait hero-cutout">
       <div class="portrait-halo" aria-hidden="true"></div>
-      <img src="nandagopal-editorial-cutout.webp" alt="Portrait of Nandagopal in a black T-shirt" width="640" height="719" fetchpriority="high" decoding="async">
+      <img src="nandagopal-editorial-cutout-clean.webp" alt="Portrait of Nandagopal in a black T-shirt" width="640" height="719" fetchpriority="high" decoding="async">
+      <figcaption class="portrait-shirt-caption"><span>CREATIVE, CURIOUS, ALWAYS BUILDING.</span><span>9+ YEARS IN DESIGN ↗</span></figcaption>
     </figure>
   </div>
   <div class="hero-proof"><div><strong>9+</strong><span>YEARS IN DESIGN</span></div><div><strong>15</strong><span>DESIGNERS LED</span></div><div><strong>5K+</strong><span>CREATIVES DELIVERED</span></div><p>Strategy. Storytelling. Craft.<br>Everything connects.</p></div>
