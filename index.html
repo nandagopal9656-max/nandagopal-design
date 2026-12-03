@@ -291,6 +291,19 @@ body{background:var(--paper)}
 @media(max-width:760px){.editorial-hero{--editorial-gutter:clamp(18px,4vw,40px)}.editorial-hero .hero-portrait.hero-cutout{position:relative;right:auto;width:min(100%,600px)}.editorial-hero .portrait-shirt-caption{left:9%;right:1%;bottom:88px;max-width:none;padding:9px 6px;font-size:clamp(7px,1.8vw,10px);letter-spacing:0;gap:7px}.editorial-hero .hero-proof{margin-left:calc(-1 * var(--editorial-gutter));margin-right:calc(-1 * var(--editorial-gutter));padding-left:var(--editorial-gutter);padding-right:var(--editorial-gutter)}}
 @media(max-width:400px){.editorial-hero .portrait-shirt-caption{font-size:7px;bottom:82px}}
 </style>
+<style id="hero-hair-edge-fix">
+/* Use the clean alpha silhouette; no dark offset shadow along the hairline. */
+.editorial-hero .hero-portrait.hero-cutout img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+}
+/* Ambient violet glow comes from the backdrop, rather than a hard image shadow. */
+.editorial-hero .hero-portrait.hero-cutout .portrait-halo {
+  box-shadow: none !important;
+  background: radial-gradient(circle at 50% 45%,rgba(116,100,250,.30),rgba(76,74,210,.09) 60%,transparent 78%);
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
@@ -309,7 +322,7 @@ body{background:var(--paper)}
     </div>
     <figure class="hero-art hero-portrait hero-cutout">
       <div class="portrait-halo" aria-hidden="true"></div>
-      <img src="nandagopal-editorial-cutout-clean.webp" alt="Portrait of Nandagopal in a black T-shirt" width="640" height="719" fetchpriority="high" decoding="async">
+      <img src="nandagopal-portrait-seamless-v2.webp" alt="Portrait of Nandagopal in a black T-shirt" width="640" height="719" fetchpriority="high" decoding="async">
       <figcaption class="portrait-shirt-caption"><span>CREATIVE, CURIOUS, ALWAYS BUILDING.</span><span>9+ YEARS IN DESIGN ↗</span></figcaption>
     </figure>
   </div>
