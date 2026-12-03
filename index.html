@@ -543,6 +543,72 @@ body{background:var(--paper)}
   color:#0a241c;
 }
 </style>
+<style id="hero-portrait-upper-body-crop">
+/* Larger upper-body portrait: hair through just below the chest, softly fading into the hero. */
+.editorial-hero .hero-portrait.hero-cutout{
+  right:-1%;
+  bottom:-5px;
+  width:min(55vw,780px);
+  height:clamp(470px,42vw,610px);
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.editorial-hero .hero-portrait.hero-cutout img{
+  display:block;
+  position:absolute;
+  inset:0 auto auto 50%;
+  right:auto;
+  bottom:auto;
+  width:116%;
+  max-width:none;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center top;
+  transform:translateX(-50%)!important;
+  transform-origin:top center;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.95) 80%,transparent 96%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.95) 80%,transparent 96%)!important;
+}
+.editorial-hero .hero-portrait.hero-cutout .portrait-halo{
+  inset:4% 0 0 0;
+}
+@media(max-width:1120px) and (min-width:761px){
+  .editorial-hero .hero-portrait.hero-cutout{
+    width:57vw;
+    height:clamp(430px,48vw,550px);
+    right:-1%;
+    bottom:-5px;
+  }
+  .editorial-hero .hero-portrait.hero-cutout img{width:121%}
+}
+@media(max-width:760px){
+  .editorial-hero .hero-portrait.hero-cutout{
+    position:relative;
+    inset:auto;
+    right:auto;
+    bottom:auto;
+    width:min(100%,540px);
+    height:clamp(350px,98vw,510px);
+    margin:12px auto -12px;
+    overflow:hidden!important;
+  }
+  .editorial-hero .hero-portrait.hero-cutout img{
+    inset:0 auto auto 50%;
+    width:125%;
+    height:auto;
+    transform:translateX(-50%)!important;
+  }
+  .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{
+    bottom:clamp(66px,15vw,100px);
+  }
+}
+@media(max-width:400px){
+  .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{bottom:66px}
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
