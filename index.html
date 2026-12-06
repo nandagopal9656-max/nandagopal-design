@@ -698,6 +698,22 @@ body{background:var(--paper)}
   }
 }
 </style>
+<style id="hero-caption-above-stats-border">
+/* Lift the body-centered caption completely clear of the metrics panel top border. */
+.editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+  bottom:calc(100% + 53px);
+}
+@media(max-width:1120px){
+  .editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+    bottom:calc(100% + 47px);
+  }
+}
+@media(max-width:760px){
+  .editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+    bottom:calc(100% + 35px);
+  }
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
