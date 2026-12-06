@@ -609,6 +609,72 @@ body{background:var(--paper)}
   .editorial-hero .hero-portrait.hero-cutout figcaption.portrait-shirt-caption{bottom:66px}
 }
 </style>
+<style id="hero-stat-caption-placement">
+/* Anchors both short captions above the 5K+ statistic rather than across the portrait. */
+.editorial-hero .hero-proof .hero-creatives-stat{
+  position:relative;
+  isolation:isolate;
+}
+.editorial-hero .hero-proof .hero-stat-caption{
+  position:absolute;
+  z-index:7;
+  left:50%;
+  bottom:calc(100% + 14px);
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:min(30vw,330px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:12px 18px;
+  border:1px solid rgba(235,232,255,.16);
+  border-radius:12px;
+  background:linear-gradient(110deg,rgba(13,15,38,.85),rgba(24,23,66,.78));
+  box-shadow:0 10px 28px rgba(7,8,22,.18);
+  color:#fff;
+  text-align:center;
+  text-shadow:0 1px 5px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+.editorial-hero .hero-proof .hero-stat-caption span{
+  display:block;
+  color:#fff;
+  font-size:clamp(9px,.72vw,11px);
+  line-height:1.4;
+  letter-spacing:.035em;
+  font-weight:700;
+  white-space:normal;
+}
+.editorial-hero .hero-proof .hero-stat-caption span:last-child{
+  font-size:clamp(9px,.68vw,10px);
+  color:#d8d2ff;
+}
+@media(max-width:1120px){
+  .editorial-hero .hero-proof .hero-stat-caption{
+    max-width:min(32vw,290px);
+    padding:10px 12px;
+    bottom:calc(100% + 12px);
+  }
+}
+@media(max-width:760px){
+  .editorial-hero .hero-proof .hero-stat-caption{
+    max-width:min(34vw,170px);
+    width:max-content;
+    padding:8px 7px;
+    bottom:calc(100% + 9px);
+    gap:3px;
+    border-radius:9px;
+  }
+  .editorial-hero .hero-proof .hero-stat-caption span,
+  .editorial-hero .hero-proof .hero-stat-caption span:last-child{
+    font-size:8px;
+    line-height:1.35;
+    letter-spacing:0;
+  }
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
@@ -628,10 +694,9 @@ body{background:var(--paper)}
     <figure class="hero-art hero-portrait hero-cutout">
       <div class="portrait-halo" aria-hidden="true"></div>
       <img src="nandagopal-portrait-seamless-v2.webp" alt="Portrait of Nandagopal in a black T-shirt" width="640" height="719" fetchpriority="high" decoding="async">
-      <figcaption class="portrait-shirt-caption"><span>CREATIVE, CURIOUS, ALWAYS BUILDING.</span><span>9+ YEARS IN DESIGN ↗</span></figcaption>
     </figure>
   </div>
-  <div class="hero-proof"><div><strong>9+</strong><span>YEARS IN DESIGN</span></div><div><strong>15</strong><span>DESIGNERS LED</span></div><div><strong>5K+</strong><span>CREATIVES DELIVERED</span></div><p>Strategy. Storytelling. Craft.<br>Everything connects.</p></div>
+  <div class="hero-proof"><div><strong>9+</strong><span>YEARS IN DESIGN</span></div><div><strong>15</strong><span>DESIGNERS LED</span></div><div class="hero-creatives-stat"><div class="hero-stat-caption"><span>CREATIVE, CURIOUS, ALWAYS BUILDING.</span><span>9+ YEARS IN DESIGN ↗</span></div><strong>5K+</strong><span>CREATIVES DELIVERED</span></div><p>Strategy. Storytelling. Craft.<br>Everything connects.</p></div>
 </section>
 <section id="work" class="work work-refresh" aria-labelledby="work-title">
  <div class="work-header"><div><span class="eyebrow">01 / SELECTED WORK</span><h2 id="work-title">The work speaks.<br><em>Keep exploring.</em></h2><p>From large-scale e-commerce campaigns to global B2B marketing and characterful brand work. Swipe through, or choose what interests you.</p></div><div class="work-rail-nav"><span class="work-position"><strong id="work-current">01</strong> / <span id="work-total">14</span></span><button id="work-prev" type="button" aria-label="Previous portfolio project">←</button><button id="work-next" type="button" aria-label="Next portfolio project">→</button></div></div>
