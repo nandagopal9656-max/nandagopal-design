@@ -675,6 +675,29 @@ body{background:var(--paper)}
   }
 }
 </style>
+<style id="hero-caption-body-centered">
+/* Keep the caption's height above 5K+, but align it over the portrait torso. */
+.editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+  left:calc(50% + 10vw);
+  transform:translateX(-50%);
+  max-width:min(34vw,380px);
+  text-align:center;
+}
+@media(max-width:1120px) and (min-width:761px){
+  .editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+    left:calc(50% + 10vw);
+    max-width:min(39vw,340px);
+  }
+}
+@media(max-width:760px){
+  .editorial-hero .hero-proof .hero-creatives-stat .hero-stat-caption{
+    left:calc(50% - 33.333vw);
+    max-width:min(76vw,290px);
+    width:max-content;
+    text-align:center;
+  }
+}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
