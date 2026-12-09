@@ -806,12 +806,25 @@ body{background:var(--paper)}
 @media(max-width:380px){.featured-content{padding:280px 18px 25px}.featured-visual,.featured-content{min-height:650px}.featured-award{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.featured-project-link{transition:none}}
 </style>
+<style id="portfolio-share-button-style">
+/* Share control fits the existing editorial navigation in either theme. */
+.nav .portfolio-share-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 17px;border:1px solid rgba(151,132,255,.53);border-radius:999px;background:rgba(119,93,231,.12);color:var(--ink);font-family:inherit;font-size:13px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.nav .portfolio-share-button svg{display:block;flex:none}
+.nav .portfolio-share-button:hover{border-color:#ac98ff;background:rgba(132,109,246,.24);transform:translateY(-1px)}
+.nav .portfolio-share-button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.nav .portfolio-share-button[data-copied="true"]{border-color:#6de8a0;background:rgba(96,223,149,.16)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:1180px){.nav-actions{gap:14px}.nav .portfolio-share-button{padding:10px 13px}}
+@media(max-width:760px){.nav .portfolio-share-button{min-height:40px;padding:9px 12px;font-size:12px;gap:7px}.nav .portfolio-share-button svg{width:17px;height:17px}.nav-actions{gap:9px}}
+@media(max-width:390px){.nav .portfolio-share-button span{display:none}.nav .portfolio-share-button{width:40px;padding:9px}.nav .portfolio-share-button svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.nav .portfolio-share-button{transition:none}}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
 <div class="ambient" aria-hidden="true"><div class="ambient-wash wash-blue"></div><div class="ambient-wash wash-lime"></div><div class="ambient-grid"></div></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="wordmark" href="#" aria-label="Nandagopal home">nandagopal<span>✳</span></a><nav aria-label="Main navigation"><a href="#work">Work <span>14</span></a><a href="#about">About</a></nav><div class="nav-actions"><button type="button" id="theme-toggle" class="appearance-button" aria-label="Dark mode" aria-pressed="false"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 13.2A8.8 8.8 0 0 1 10.8 3.2 8.8 8.8 0 1 0 20.8 13.2Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span id="theme-label">Dark mode</span></button><a class="nav-end" href="#contact">Let’s talk <span>↗</span></a></div></header>
+<header class="nav"><a class="wordmark" href="#" aria-label="Nandagopal home">nandagopal<span>✳</span></a><nav aria-label="Main navigation"><a href="#work">Work <span>14</span></a><a href="#about">About</a></nav><div class="nav-actions"><button type="button" id="theme-toggle" class="appearance-button" aria-label="Dark mode" aria-pressed="false"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 13.2A8.8 8.8 0 0 1 10.8 3.2 8.8 8.8 0 1 0 20.8 13.2Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span id="theme-label">Dark mode</span></button><button type="button" id="share-portfolio" class="portfolio-share-button" aria-label="Share Nandagopal's portfolio website" title="Share this portfolio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span>Share Portfolio</span></button><span id="share-portfolio-status" class="sr-only" role="status" aria-live="polite"></span><a class="nav-end" href="#contact">Let’s talk <span>↗</span></a></div></header>
 <main id="main">
 <section class="hero hero-reimagined editorial-hero" aria-labelledby="hero-title">
   <div class="eyebrow hero-topline"><span>NANDAGOPAL C S / SENIOR VISUAL DESIGNER &amp; CREATIVE LEAD</span><span>KOCHI · BANGALORE · INDIA</span></div>
@@ -1109,4 +1122,57 @@ window.addEventListener('resize',update,{passive:true});update();
 })();
 </script>
 
+<script id="portfolio-share-behavior">
+(function(){
+  'use strict';
+  const button=document.getElementById('share-portfolio');
+  const status=document.getElementById('share-portfolio-status');
+  if(!button)return;
+  const url='https://nandagopal9656-max.github.io/nandagopal-design/';
+  const title='Nandagopal CS | Design Portfolio';
+  const message='Nandagopal CS — Senior Visual Designer & Creative Lead. Portfolio:';
+  async function copyPortfolioLink(){
+    if(navigator.clipboard && window.isSecureContext){
+      try{await navigator.clipboard.writeText(url);return true;}catch(_){}
+    }
+    try{
+      const field=document.createElement('textarea');
+      field.value=url;
+      field.setAttribute('readonly','');
+      field.style.position='fixed';
+      field.style.left='-9999px';
+      document.body.appendChild(field);
+      field.select();
+      const succeeded=document.execCommand('copy');
+      field.remove();
+      return succeeded;
+    }catch(_){return false;}
+  }
+  button.addEventListener('click',async function(){
+    if(navigator.share){
+      try{
+        await navigator.share({title,text:message,url});
+        if(status)status.textContent='Portfolio sharing opened.';
+        return;
+      }catch(error){
+        if(error && error.name==='AbortError')return;
+      }
+    }
+    const copied=await copyPortfolioLink();
+    if(copied){
+      const label=button.querySelector('span');
+      if(label){label.textContent='Link copied!';}
+      button.dataset.copied='true';
+      if(status)status.textContent='Portfolio link copied. Paste it into an email or message.';
+      window.setTimeout(function(){
+        if(label)label.textContent='Share Portfolio';
+        button.dataset.copied='false';
+      },2400);
+    }else{
+      if(status)status.textContent='Copy the portfolio URL from the dialog.';
+      window.prompt('Copy this portfolio link to share:',url);
+    }
+  });
+})();
+</script>
 </body></html>
