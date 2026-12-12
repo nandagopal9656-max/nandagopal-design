@@ -1018,7 +1018,7 @@ body{background:var(--paper)}
 <section id="behance-work" class="behance-work" aria-labelledby="behance-work-title">
   <div class="behance-heading">
     <div>
-      <span class="eyebrow">02 / BEHANCE PROJECTS</span>
+      <span class="eyebrow">02 / PROJECT ARCHIVE</span>
       <h2 id="behance-work-title">More ideas.<br><em>More stories.</em></h2>
       <p>Explore my branding, campaign concepts, digital design and enterprise B2B work. Most tiles open on Behance; B2B work opens in Selected Work.</p>
       <a class="behance-latest-link" href="https://www.behance.net/nandagopal96" target="_blank" rel="noopener noreferrer">See newest uploads on Behance <span aria-hidden="true">↗</span></a>
@@ -1268,6 +1268,22 @@ window.addEventListener('resize',update,{passive:true});update();
       if(status)status.textContent='Copy the portfolio URL from the dialog.';
       window.prompt('Copy this portfolio link to share:',url);
     }
+  });
+})();
+</script>
+<script id="soti-b2b-work-navigation">
+(function(){
+  const tile=document.querySelector('.behance-tile[href="#soti-b2b-work"]');
+  const target=document.getElementById('soti-b2b-work');
+  const rail=document.getElementById('work-rail');
+  if(!tile||!target||!rail)return;
+  tile.addEventListener('click',function(){
+    const all=document.querySelector('.work-filters [data-filter="all"]');
+    if(all && all.getAttribute('aria-pressed')!=='true')all.click();
+    requestAnimationFrame(function(){
+      const first=rail.querySelector('.showcase-card');
+      if(first)rail.scrollTo({left:target.offsetLeft-first.offsetLeft,behavior:'smooth'});
+    });
   });
 })();
 </script>
