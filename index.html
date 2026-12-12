@@ -904,6 +904,12 @@ body{background:var(--paper)}
 }
 #soti-b2b-work{scroll-margin:60px}
 </style>
+<style id="behance-b2b-cover-fix">
+/* Matches the user's actual Behance project thumbnail without implying unsupported project details. */
+.behance-work .behance-b2b-cover{display:flex;align-items:center;justify-content:center;background:#f2f2f4;border-color:rgba(130,130,145,.18)}
+.behance-work .behance-b2b-cover-type{font-family:Arial,Helvetica,sans-serif;font-size:clamp(42px,5.2vw,84px);font-weight:400;letter-spacing:-.06em;color:#111;line-height:1}
+.behance-work .behance-b2b-project:hover .behance-tile-info h3,.behance-work .behance-b2b-project:focus-visible .behance-tile-info h3{text-decoration:none!important}
+</style>
 </head>
 <body>
 <div class="cursor-orbit" aria-hidden="true"><span>VIEW</span></div><div class="cursor-light" aria-hidden="true"></div>
@@ -1020,13 +1026,13 @@ body{background:var(--paper)}
     <div>
       <span class="eyebrow">02 / PROJECT ARCHIVE</span>
       <h2 id="behance-work-title">More ideas.<br><em>More stories.</em></h2>
-      <p>Explore my branding, campaign concepts, digital design and enterprise B2B work. Most tiles open on Behance; B2B work opens in Selected Work.</p>
+      <p>Explore my branding, campaign concepts and digital design. Find the B2B project on my Behance profile.</p>
       <a class="behance-latest-link" href="https://www.behance.net/nandagopal96" target="_blank" rel="noopener noreferrer">See newest uploads on Behance <span aria-hidden="true">↗</span></a>
     </div>
     <div class="behance-heading-aside"><span>THE CREATIVE ARCHIVE</span><strong>12 WORKS</strong></div>
   </div>
   <div class="behance-grid" id="behance-grid" aria-label="Behance project grid">
-<a class="behance-tile" href="#soti-b2b-work" aria-label="View SOTI B2B marketing design in Selected Work"><div class="behance-tile-media"><img src="work-24.webp" alt="SOTI B2B marketing design artwork" loading="lazy" width="404" height="316"><span class="behance-visit">VIEW WORK ↗</span></div><div class="behance-tile-info"><span>01 / B2B / ENTERPRISE MARKETING</span><h3>SOTI — B2B Marketing Design</h3></div></a>
+<a class="behance-tile behance-b2b-project" href="https://www.behance.net/nandagopal96" target="_blank" rel="noopener noreferrer" aria-label="Find the B2B project on Nandagopal's Behance profile"><div class="behance-tile-media behance-b2b-cover" role="img" aria-label="B2B Behance project cover, dark B2B lettering on a light grey background"><span class="behance-b2b-cover-type">B2B</span><span class="behance-visit">VIEW ON BEHANCE ↗</span></div><div class="behance-tile-info"><span>01 / B2B</span><h3>B2B</h3></div></a>
 <a class="behance-tile" href="https://www.behance.net/gallery/192923059/Store-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View Store Mockup on Behance"><div class="behance-tile-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/a82604192923059.66b4a1b5c48c3.jpg" alt="Store Mockup project cover on Behance" loading="lazy" width="404" height="316" onerror="this.onerror=null;this.src='work-12.webp'"><span class="behance-visit">EXPLORE PROJECT ↗</span></div><div class="behance-tile-info"><span>02 / Mockup / Retail</span><h3>Store Mockup</h3></div></a>
 <a class="behance-tile" href="https://www.behance.net/gallery/185926379/TATA-NEU-APP-Creatives" target="_blank" rel="noopener noreferrer" aria-label="View TATA NEU APP – Creatives on Behance"><div class="behance-tile-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/3e27ca185926379.Y3JvcCwxMDE2LDc5NCwwLDQ3.jpg" alt="TATA NEU APP – Creatives project cover on Behance" loading="lazy" width="404" height="316" onerror="this.onerror=null;this.src='work-9.webp'"><span class="behance-visit">EXPLORE PROJECT ↗</span></div><div class="behance-tile-info"><span>03 / E-commerce / App</span><h3>TATA NEU APP – Creatives</h3></div></a>
 <a class="behance-tile" href="https://www.behance.net/gallery/190842825/Ad-Campain" target="_blank" rel="noopener noreferrer" aria-label="View Ad Campain on Behance"><div class="behance-tile-media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ecd3c3190842825.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Ad Campain project cover on Behance" loading="lazy" width="404" height="316" onerror="this.onerror=null;this.src='work-16.webp'"><span class="behance-visit">EXPLORE PROJECT ↗</span></div><div class="behance-tile-info"><span>04 / Campaign / Digital</span><h3>Ad Campain</h3></div></a>
@@ -1271,20 +1277,5 @@ window.addEventListener('resize',update,{passive:true});update();
   });
 })();
 </script>
-<script id="soti-b2b-work-navigation">
-(function(){
-  const tile=document.querySelector('.behance-tile[href="#soti-b2b-work"]');
-  const target=document.getElementById('soti-b2b-work');
-  const rail=document.getElementById('work-rail');
-  if(!tile||!target||!rail)return;
-  tile.addEventListener('click',function(){
-    const all=document.querySelector('.work-filters [data-filter="all"]');
-    if(all && all.getAttribute('aria-pressed')!=='true')all.click();
-    requestAnimationFrame(function(){
-      const first=rail.querySelector('.showcase-card');
-      if(first)rail.scrollTo({left:target.offsetLeft-first.offsetLeft,behavior:'smooth'});
-    });
-  });
-})();
-</script>
+
 </body></html>
