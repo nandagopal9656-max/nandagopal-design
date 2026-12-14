@@ -900,14 +900,11 @@ body{background:var(--paper)}
 footer .contact-links .portfolio-socials{display:flex;margin-top:12px}
 footer .contact-links .portfolio-social-link{min-width:42px;border:1px solid currentColor;padding:0}
 /* A light, neutral canvas retains the original brand colours in both site themes. */
-.portfolio-brands{margin:32px 4% 38px;position:relative;min-width:0}
-.portfolio-brands-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.portfolio-brands{margin:32px 0 38px;position:relative;min-width:0;width:100%;--brand-edge:clamp(35px,7vw,118px)}
+.portfolio-brands-header{display:flex;align-items:center;gap:12px;margin:0 4% 13px}
 .portfolio-brands-header h2{font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0;color:var(--ink)}
-.brand-motion-toggle{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--ink);padding:7px 0 7px 12px;font:inherit;font-size:12px;cursor:pointer;min-height:34px}
-.brand-motion-toggle span{font-size:12px;line-height:1}
-.brand-motion-toggle:focus-visible,.brand-viewport:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.brand-motion-toggle:disabled{cursor:default;opacity:.65}
-.brand-viewport{background:#fff;overflow-x:auto;border-block:1px solid #dedede;border-radius:5px;scrollbar-width:thin;isolation:isolate;max-width:100%}
+.brand-viewport:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.brand-viewport{background:#fff;overflow-x:auto;border-block:1px solid #dedede;border-radius:0;scrollbar-width:thin;isolation:isolate;width:100%;max-width:100%}
 .brand-track{display:flex;width:max-content;animation:none;will-change:auto}
 .brand-list{display:flex;align-items:stretch;flex:none;gap:0;list-style:none;margin:0;padding:0}
 .brand-logo-cell{position:relative;flex:0 0 clamp(142px,13vw,198px);width:clamp(142px,13vw,198px);height:102px;display:grid;place-items:center;padding:15px 19px;border-right:1px solid #e6e6e6;overflow:hidden;color:#232323;text-align:center;background:#fff}
@@ -917,17 +914,17 @@ footer .contact-links .portfolio-social-link{min-width:42px;border:1px solid cur
 .brand-image-loaded img{opacity:1}
 .brand-image-loaded .brand-name-fallback{visibility:hidden}
 .brand-viewport .brand-list[aria-hidden="true"]{display:none}
-.brand-viewport.brand-running{overflow-x:hidden;scrollbar-width:none}
+.brand-viewport.brand-running{overflow-x:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 var(--brand-edge),#000 calc(100% - var(--brand-edge)),transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 var(--brand-edge),#000 calc(100% - var(--brand-edge)),transparent 100%)}
 .brand-viewport.brand-running .brand-list[aria-hidden="true"]{display:flex}
 .brand-viewport.brand-running .brand-track{animation:portfolio-brand-scroll 55s linear infinite;will-change:transform}
 .brand-viewport.brand-running:hover .brand-track,.brand-viewport.brand-running:focus-within .brand-track,.page-hidden .brand-track{animation-play-state:paused}
 @keyframes portfolio-brand-scroll{to{transform:translateX(-50%)}}
-.brand-logo-credits{margin-top:8px;text-align:right;font-size:10px;color:var(--ink);opacity:.67}
+.brand-logo-credits{margin:8px 4% 0;text-align:right;font-size:10px;color:var(--ink);opacity:.67}
 .brand-logo-credits summary{display:inline-block;cursor:pointer}
 .brand-logo-credits p{text-align:left;font-size:12px;line-height:1.6;max-width:750px;margin:7px 0 0 auto}
 .brand-logo-credits a{text-decoration:underline;text-underline-offset:2px}
-@media(max-width:760px){.portfolio-brands{margin:24px 4% 28px}.brand-logo-cell{width:135px;flex-basis:135px;height:87px;padding:12px 13px}.brand-logo-cell img{height:59px}.brand-logo-cell.brand-simple img{height:68px}.brand-viewport.brand-running .brand-track{animation-duration:49s}.portfolio-social-link{width:40px;height:40px;flex-basis:40px}.portfolio-social-link svg{width:23px;height:23px}}
-@media(prefers-reduced-motion:reduce){.brand-viewport.brand-running{overflow-x:auto}.brand-viewport.brand-running .brand-track{animation:none}.brand-viewport.brand-running .brand-list[aria-hidden="true"]{display:none}}
+@media(max-width:760px){.portfolio-brands{margin:24px 0 28px}.brand-logo-cell{width:135px;flex-basis:135px;height:87px;padding:12px 13px}.brand-logo-cell img{height:59px}.brand-logo-cell.brand-simple img{height:68px}.brand-viewport.brand-running .brand-track{animation-duration:49s}.portfolio-social-link{width:40px;height:40px;flex-basis:40px}.portfolio-social-link svg{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.brand-viewport.brand-running{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.brand-viewport.brand-running .brand-track{animation:none}.brand-viewport.brand-running .brand-list[aria-hidden="true"]{display:none}}
 </style>
 </head>
 <body>
@@ -958,8 +955,8 @@ footer .contact-links .portfolio-social-link{min-width:42px;border:1px solid cur
 </section>
 <!-- Portfolio brand experience: employers and client or agency work, not a claim of direct employment. -->
 <section class="portfolio-brands" aria-labelledby="portfolio-brands-title">
-  <div class="portfolio-brands-header"><h2 id="portfolio-brands-title">Brands I’ve worked with</h2><button type="button" id="brand-motion-toggle" class="brand-motion-toggle" aria-label="Pause brand logo animation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause</button></div>
-  <div class="brand-viewport" tabindex="0" role="region" aria-label="Brand logos. Pause to browse manually."><div class="brand-track"><ul class="brand-list" aria-label="Brand experience">
+  <div class="portfolio-brands-header"><h2 id="portfolio-brands-title">Brands I’ve worked with</h2></div>
+  <div class="brand-viewport" tabindex="0" role="region" aria-label="Brand logos"><div class="brand-track"><ul class="brand-list" aria-label="Brand experience">
 <li class="brand-logo-cell"><span class="sr-only">SOTI</span><span class="brand-name-fallback" aria-hidden="true">SOTI</span><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/SOTI-LOGO_TODAY.svg" alt="" aria-hidden="true" decoding="async" onload="this.closest('li').classList.add('brand-image-loaded')" onerror="this.closest('li').classList.remove('brand-image-loaded')"></li>
 <li class="brand-logo-cell"><span class="sr-only">TATA</span><span class="brand-name-fallback" aria-hidden="true">TATA</span><img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Tata_Group.svg" alt="" aria-hidden="true" decoding="async" onload="this.closest('li').classList.add('brand-image-loaded')" onerror="this.closest('li').classList.remove('brand-image-loaded')"></li>
 <li class="brand-logo-cell"><span class="sr-only">Titan</span><span class="brand-name-fallback" aria-hidden="true">Titan</span><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Titan_Company_Logo.png" alt="" aria-hidden="true" decoding="async" onload="this.closest('li').classList.add('brand-image-loaded')" onerror="this.closest('li').classList.remove('brand-image-loaded')"></li>
@@ -1329,25 +1326,15 @@ window.addEventListener('resize',update,{passive:true});update();
   'use strict';
   const viewport=document.querySelector('.brand-viewport');
   const track=viewport && viewport.querySelector('.brand-track');
-  const control=document.getElementById('brand-motion-toggle');
-  if(!track||!control)return;
+  if(!track)return;
   const copy=track.firstElementChild.cloneNode(true);
   copy.setAttribute('aria-hidden','true');copy.removeAttribute('aria-label');track.appendChild(copy);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let localPause=false;
   function refresh(){
-    const globalPause=document.documentElement.dataset.motion==='paused';
-    const paused=localPause||globalPause||reduced.matches;
+    const paused=document.documentElement.dataset.motion==='paused'||reduced.matches;
     viewport.classList.toggle('brand-running',!paused);
-    control.disabled=reduced.matches||globalPause;
-    control.setAttribute('aria-pressed',String(paused));
-    control.setAttribute('aria-label',paused?'Play brand logo animation':'Pause brand logo animation');
-    control.innerHTML=paused?'<span aria-hidden="true">▶</span> Play':'<span aria-hidden="true">Ⅱ</span> Pause';
-    if(reduced.matches){control.textContent='Reduced motion';control.setAttribute('aria-label','Reduced motion is enabled');}
-    else if(globalPause){control.textContent='Motion paused';control.setAttribute('aria-label','Motion is paused using the site-wide control');}
     if(!paused)viewport.scrollLeft=0;
   }
-  control.addEventListener('click',function(){localPause=!localPause;refresh();});
   reduced.addEventListener('change',refresh);
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
   refresh();
